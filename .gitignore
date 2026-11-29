@@ -30,6 +30,5 @@ jupyterhub_cookie_secret
 urls.txt
 .antigravitycli/
 /.agents/skills/html-table-to-list-table
-/.agents/skills/improve-blog-post
 /.agents/skills/triage-blog-posts
 /.agents/skills/update-blog-post

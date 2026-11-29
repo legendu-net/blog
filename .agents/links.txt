@@ -1,4 +1,3 @@
 skills_proj/blog/html-table-to-list-table
-skills_proj/blog/improve-blog-post
 skills_proj/blog/triage-blog-posts
 skills_proj/blog/update-blog-post

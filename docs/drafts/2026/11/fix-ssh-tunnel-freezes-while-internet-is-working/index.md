@@ -1,7 +1,7 @@
 ---
 title: Fix SSH Tunnel Freezes While Internet Is Working
 created: '2026-11-22T17:26:05.663530-08:00'
-date: '2026-11-28T23:40:34-08:00'
+date: '2026-11-28T23:48:22-08:00'
 authors:
   - bendu
 label: fix-ssh-tunnel-freezes-while-internet-is-working
@@ -115,7 +115,7 @@ Lower `-s` until pings go through to find the path MTU.
 
 ```bash
 # Linux
-ping -M do -s 1372 <host>
+ping -M 'do' -s 1372 <host>
 # macOS
 ping -D -s 1372 <host>
 ```

@@ -1,7 +1,7 @@
 ---
 title: Trait Bound in Rust
 created: '2023-08-29T10:33:58-07:00'
-date: '2026-11-28T23:40:32-08:00'
+date: '2026-11-28T23:48:20-08:00'
 authors:
   - bendu
 label: trait-bound-in-rust
@@ -83,23 +83,17 @@ where
 Could become
 
 ```rust
-
 struct Driver<D> {
-
-db: D,
-
+    db: D,
 }
 
-impl<D: Clone> for Driver {
-
-fn clone(&self) -> Self {
-
-Driver { db: self.db.clone() }
-
+impl<D: Clone> Clone for Driver<D> {
+    fn clone(&self) -> Self {
+        Driver {
+            db: self.db.clone(),
+        }
+    }
 }
-
-}
-
 ```
 
 Then, you could remove all where clauses from impls. Compiler starts yelling at you at individual spots, and you should specify trait bounds for individual methods/groups of methods, maybe in separate impls.

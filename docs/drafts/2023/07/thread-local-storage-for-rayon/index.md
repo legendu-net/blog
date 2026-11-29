@@ -1,7 +1,7 @@
 ---
 title: Thread-Local Storage for Rayon
 created: '2023-07-05T09:24:27-07:00'
-date: '2026-11-28T23:40:32-08:00'
+date: '2026-11-28T23:48:22-08:00'
 authors:
   - bendu
 label: thread-local-storage-for-rayon
@@ -102,14 +102,16 @@ be used with thread-local storage, and can it return a `Vec<RefCell<T>>` to circ
    ```rust
    use rayon::prelude::*;
 
-   let sum: usize = (0..10_000usize)
-       .into_par_iter()
-       .fold(Vec::new, |mut buf, x| {
-           buf.push(x);
-           buf
-       })
-       .map(|buf| buf.into_iter().sum::<usize>())
-       .sum();
+   fn main() {
+       let sum: usize = (0..10_000usize)
+           .into_par_iter()
+           .fold(Vec::new, |mut buf, x| {
+               buf.push(x);
+               buf
+           })
+           .map(|buf| buf.into_iter().sum::<usize>())
+           .sum();
+   }
    ```
 
 1. **The `thread_local` crate (`thread_local::ThreadLocal<T>`):**
@@ -119,60 +121,63 @@ be used with thread-local storage, and can it return a `Vec<RefCell<T>>` to circ
 ## Older `thread_local!` Example in Rayon
 
 ```rust
-let zip_archive = zip::ZipArchive::new(std::fs::File::open("AllPublicXML.zip")?)?;
-let results = (0..zip_archive.len())
-    .into_par_iter()
-    .map(|i| {
-        thread_local!(static ZIP_ARCHIVE: RefCell<Result<zip::ZipArchive<std::fs::File>>> = RefCell::new(std::fs::File::open("AllPublicXML.zip").map_err(failure::Error::from).and_then(|f|zip::ZipArchive::new(f).map_err(|e|e.into()))));
-        thread_local!(static CONTENTS: RefCell<String> = RefCell::new(String::new()));
-        CONTENTS.with(|contents| {
-            let name = ZIP_ARCHIVE.with(|zip_archive| {
-                Ok(match &mut *zip_archive.borrow_mut() {
-                    &mut Ok(ref mut zip_archive) => {
-                        let mut f = zip_archive.by_index(i)?;
-                        let name_string = std::path::Path::new(f.name())
-                            .file_stem()
-                            .unwrap()
-                            .to_str()
-                            .unwrap()
-                            .to_owned();
-                        debug!("Processing {}...", name_string);
-                        contents.borrow_mut().clear();
-                        f.read_to_string(&mut *contents.borrow_mut())?;
-                        name_string
-                    }
-                    &mut Err(ref e) => return Err(format_err!("{:?}", e)),
-                })
-            })?;
-            Ok((
-                name,
-                phrases
-                    .iter()
-                    .filter_map(|phrase| {
-                        let capture_names = phrase.capture_names();
-                        phrase.captures(&*contents.borrow()).map(|captures| {
-                            capture_names
-                                .filter_map(|name_opt| {
-                                    name_opt.and_then(|name| {
-                                        captures.name(name).map(|value| {
-                                            (name.to_owned(), value.as_str().to_owned())
+fn main() -> Result<()> {
+    let zip_archive = zip::ZipArchive::new(std::fs::File::open("AllPublicXML.zip")?)?;
+    let results = (0..zip_archive.len())
+        .into_par_iter()
+        .map(|i| {
+            thread_local!(static ZIP_ARCHIVE: RefCell<Result<zip::ZipArchive<std::fs::File>>> = RefCell::new(std::fs::File::open("AllPublicXML.zip").map_err(failure::Error::from).and_then(|f|zip::ZipArchive::new(f).map_err(|e|e.into()))));
+            thread_local!(static CONTENTS: RefCell<String> = RefCell::new(String::new()));
+            CONTENTS.with(|contents| {
+                let name = ZIP_ARCHIVE.with(|zip_archive| {
+                    Ok(match &mut *zip_archive.borrow_mut() {
+                        &mut Ok(ref mut zip_archive) => {
+                            let mut f = zip_archive.by_index(i)?;
+                            let name_string = std::path::Path::new(f.name())
+                                .file_stem()
+                                .unwrap()
+                                .to_str()
+                                .unwrap()
+                                .to_owned();
+                            debug!("Processing {}...", name_string);
+                            contents.borrow_mut().clear();
+                            f.read_to_string(&mut *contents.borrow_mut())?;
+                            name_string
+                        }
+                        &mut Err(ref e) => return Err(format_err!("{:?}", e)),
+                    })
+                })?;
+                Ok((
+                    name,
+                    phrases
+                        .iter()
+                        .filter_map(|phrase| {
+                            let capture_names = phrase.capture_names();
+                            phrase.captures(&*contents.borrow()).map(|captures| {
+                                capture_names
+                                    .filter_map(|name_opt| {
+                                        name_opt.and_then(|name| {
+                                            captures.name(name).map(|value| {
+                                                (name.to_owned(), value.as_str().to_owned())
+                                            })
                                         })
                                     })
-                                })
-                                .collect::<Vec<(String, String)>>()
+                                    .collect::<Vec<(String, String)>>()
+                            })
                         })
-                    })
-                    .flat_map(|x| x)
-                    .collect::<Vec<(String, String)>>(),
-            ))
+                        .flat_map(|x| x)
+                        .collect::<Vec<(String, String)>>(),
+                ))
+            })
         })
-    })
-    .filter_map(|e| match e {
-        Ok((_, ref data)) if data.is_empty() => None,
-        Ok((name, data)) => Some(Ok((name, data))),
-        Err(e) => Some(Err(e)),
-    })
-    .collect::<Result<HashMap<String, Vec<(String, String)>>>>()?;
+        .filter_map(|e| match e {
+            Ok((_, ref data)) if data.is_empty() => None,
+            Ok((name, data)) => Some(Ok((name, data))),
+            Err(e) => Some(Err(e)),
+        })
+        .collect::<Result<HashMap<String, Vec<(String, String)>>>>()?;
+    Ok(())
+}
 ```
 
 ## `std::thread_local!` with `crossbeam::scope`

@@ -1,7 +1,7 @@
 ---
 title: Tips on Visual Studio Code
 created: '2019-05-24T11:28:44-07:00'
-date: '2026-11-15T09:24:15-08:00'
+date: '2026-11-28T23:40:28-08:00'
 authors:
   - bendu
 label: tips-on-visual-studio-code
@@ -33,7 +33,7 @@ A simple fix is to add the following configuration into the user's setting.json 
 
 ```json
 {
-    "keyboard.dispatch": "keyCode"
+  "keyboard.dispatch": "keyCode"
 }
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: 'JupyterLite: Jupyter in the Browser with WebAssembly'
 created: '2026-11-25T02:55:28.060416-08:00'
-date: '2026-11-25T02:55:28.060425-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: jupyterlite-jupyter-in-the-browser-with-webassembly
@@ -29,10 +29,10 @@ Core JupyterLite ships without a default kernel; you bundle one or more browser-
 1. **Pyodide (`jupyterlite-pyodide-kernel`)**:
    - Runs CPython compiled to WebAssembly via Emscripten, backed by IPython (supporting IPython magics and inline Matplotlib).
    - Pure-Python wheels from PyPI can be installed at runtime using `piplite` (built on `micropip`), e.g., `await piplite.install("ipywidgets")`.
-2. **Xeus (`jupyterlite-xeus` / `jupyterlite-xeus-python`)**:
+1. **Xeus (`jupyterlite-xeus` / `jupyterlite-xeus-python`)**:
    - Loader for Xeus-based kernels (including `xeus-python`, C++, Lua, and SQLite) compiled to WebAssembly.
    - Pre-built scientific packages (including many C/C++ extensions) are pulled from [`emscripten-forge`](https://emscripten-forge.org/) via Conda/Mamba tooling, and environments can be pre-configured at build time with an `environment.yml` file.
-3. **Client-Side Storage**:
+1. **Client-Side Storage**:
    - Notebooks and workspace files are persisted in the browser's `IndexedDB` / `localStorage`.
    - Storage is per-origin and ephemeral if browser site data is cleared, so important `.ipynb` files should be downloaded or synced externally.
 
@@ -68,13 +68,13 @@ jupyter lite serve
 
 ## Comparison with Alternatives
 
-| Feature / Dimension | JupyterLite | Binder | JupyterHub | Marimo (Wasm) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Execution location** | Browser (Wasm) | Cloud containers | Managed server / K8s | Browser (Wasm / Pyodide) |
-| **Backend required** | No (static files) | Yes (ephemeral) | Yes (persistent) | No (static files) |
-| **Startup latency** | Fast (browser cache) | Slow (image pull/build) | Fast–Medium | Fast (browser cache) |
-| **Native C/GPU/sockets** | No | Yes (CPU; limited) | Yes | No |
-| **Notebook format** | Standard `.ipynb` | Standard `.ipynb` | Standard `.ipynb` | Reactive `.py` |
+| Feature / Dimension      | JupyterLite          | Binder                  | JupyterHub           | Marimo (Wasm)            |
+| :----------------------- | :------------------- | :---------------------- | :------------------- | :----------------------- |
+| **Execution location**   | Browser (Wasm)       | Cloud containers        | Managed server / K8s | Browser (Wasm / Pyodide) |
+| **Backend required**     | No (static files)    | Yes (ephemeral)         | Yes (persistent)     | No (static files)        |
+| **Startup latency**      | Fast (browser cache) | Slow (image pull/build) | Fast–Medium          | Fast (browser cache)     |
+| **Native C/GPU/sockets** | No                   | Yes (CPU; limited)      | Yes                  | No                       |
+| **Notebook format**      | Standard `.ipynb`    | Standard `.ipynb`       | Standard `.ipynb`    | Reactive `.py`           |
 
 ## References
 

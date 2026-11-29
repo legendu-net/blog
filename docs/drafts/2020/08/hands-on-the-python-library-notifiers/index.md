@@ -1,7 +1,7 @@
 ---
 title: Hands on the Python Library notifiers
 created: '2020-08-03T15:46:20-07:00'
-date: '2026-11-15T09:24:37-08:00'
+date: '2026-11-28T23:40:30-08:00'
 authors:
   - bendu
 label: hands-on-the-python-library-notifiers
@@ -24,6 +24,7 @@ The function below is an example of sending email using the Python library notif
 
 ```python
 import notifiers
+
 notifiers.get_notifier("email").notify(
     from_="sender@domain.com",
     to=["recipient1@domain.com", "recipient2@domain.com"],
@@ -32,7 +33,7 @@ notifiers.get_notifier("email").notify(
     host="smtp.domain.com",
     username="user_name_if_needed",
     password="password_if_needed",
-    attachements=["/path/to/file1", "/path/to/file2"]
+    attachements=["/path/to/file1", "/path/to/file2"],
 )
 ```
 

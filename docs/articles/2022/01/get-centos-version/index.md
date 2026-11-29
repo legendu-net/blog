@@ -1,7 +1,7 @@
 ---
 title: Get CentOS Version
-created: 2022-01-01 13:47:32
-date: 2026-04-13 23:14:13.406075
+created: '2022-01-01T13:47:32-08:00'
+date: '2026-11-28T23:40:25-08:00'
 authors:
   - bendu
 label: get-centos-version
@@ -33,7 +33,6 @@ and then parse the log of the Spark application.
 import subprocess as sp
 from pyspark.sql import SparkSession
 
-spark = SparkSession.builder.appName("CentOS_Version") \
-    .enableHiveSupport().getOrCreate()
+spark = SparkSession.builder.appName("CentOS_Version").enableHiveSupport().getOrCreate()
 sp.run("rpm -q centos-release", shell=True, check=True)
 ```

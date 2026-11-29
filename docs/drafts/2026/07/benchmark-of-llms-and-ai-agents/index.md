@@ -1,7 +1,7 @@
 ---
 title: Benchmark of LLMs and AI Agents
 created: '2026-07-21T23:01:21.529121-07:00'
-date: '2026-11-24T02:16:30-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: benchmark-of-llms-and-ai-agents
@@ -85,6 +85,8 @@ widths: 20 10 30 40
 
 - [Opencode Go plan is really worth it, or just like Google's AGY (antigravity).](https://www.reddit.com/r/opencode/comments/1v1ii2p/opencode_go_plan_is_really_worth_it_or_just_like/)
 
-[^ft-agy]: Individual (Free) tier at $0/mo with no paid credit overflow; all concurrent `agy` sessions share the same account pool.
-[^ft-codex]: Limited access via a ChatGPT Free account (no standalone permanent free API tier); paid Plus ($20/mo) and Pro plans use rolling 5-hour and weekly windows.
-[^ft-claude]: Requires a Claude Pro ($20/mo) or Max ($100–$200/mo) subscription (sharing the 5-hour/weekly pool with Claude.ai) or an `ANTHROPIC_API_KEY` (with Haiku as the lowest-cost option).
+[^ft-agy]: Individual (Free) tier at \$0/mo with no paid credit overflow; all concurrent `agy` sessions share the same account pool.
+
+[^ft-codex]: Limited access via a ChatGPT Free account (no standalone permanent free API tier); paid Plus (\$20/mo) and Pro plans use rolling 5-hour and weekly windows.
+
+[^ft-claude]: Requires a Claude Pro ($20/mo) or Max ($100–\$200/mo) subscription (sharing the 5-hour/weekly pool with Claude.ai) or an `ANTHROPIC_API_KEY` (with Haiku as the lowest-cost option).

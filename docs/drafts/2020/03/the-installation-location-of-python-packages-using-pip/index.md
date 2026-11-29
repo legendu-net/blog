@@ -1,7 +1,7 @@
 ---
 title: The Installation Location of Python Packages Using pip
 created: '2020-03-23T10:35:42-07:00'
-date: '2026-08-11T22:19:26-07:00'
+date: '2026-11-28T23:40:30-08:00'
 authors:
   - bendu
 label: the-installation-location-of-python-packages-using-pip
@@ -31,6 +31,7 @@ and you use the `subprocess` module to revoke a shell command like below.
 
 ```python
 import subprocess as sp
+
 sp.run("sudo pip3 install pandas", shell=True)
 ```
 

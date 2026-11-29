@@ -1,7 +1,7 @@
 ---
 title: Debug Python Project in Visual Studio Code
 created: '2021-04-23T10:26:29-07:00'
-date: '2026-11-15T12:16:23-08:00'
+date: '2026-11-28T23:40:25-08:00'
 authors:
   - bendu
 label: debug-python-project-in-visual-studio-code
@@ -42,15 +42,15 @@ which makes things very convenient.
 
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Python: Current File",
-            "type": "python",
-            "request": "launch",
-            "program": "${file}",
-            "console": "integratedTerminal"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Current File",
+      "type": "python",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    }
+  ]
 }
 ```

@@ -1,7 +1,7 @@
 ---
 title: Nerd Fonts
 created: '2026-05-24T21:03:48.778004-07:00'
-date: '2026-05-25T13:27:24-07:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: nerd-fonts
@@ -33,17 +33,17 @@ Set `fontFamily` to the desired nerd font in
 
 ```json
 {
-    "fontFamily": "FiraCode Nerd Font",
-    "fontSize": 13,
-    "lineHeight": 1,
-    "theme": "inherit",
-    "screenReaderMode": false,
-    "scrollback": 1000,
-    "shutdownOnClose": false,
-    "closeOnExit": true,
-    "pasteWithCtrlV": true,
-    "macOptionIsMeta": false,
-    "cursorBlink": true,
-    "showStatusBarItem": "if-any"
+  "fontFamily": "FiraCode Nerd Font",
+  "fontSize": 13,
+  "lineHeight": 1,
+  "theme": "inherit",
+  "screenReaderMode": false,
+  "scrollback": 1000,
+  "shutdownOnClose": false,
+  "closeOnExit": true,
+  "pasteWithCtrlV": true,
+  "macOptionIsMeta": false,
+  "cursorBlink": true,
+  "showStatusBarItem": "if-any"
 }
 ```

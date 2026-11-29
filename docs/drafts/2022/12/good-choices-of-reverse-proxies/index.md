@@ -1,7 +1,7 @@
 ---
 title: Good Choices of Reverse Proxies
 created: '2022-12-09T10:57:00-08:00'
-date: '2026-11-25T04:55:00-08:00'
+date: '2026-11-28T23:40:32-08:00'
 authors:
   - bendu
 label: good-choices-of-reverse-proxies
@@ -36,7 +36,7 @@ Understanding this split explains why tools like [frp](https://github.com/fatedi
    Sit in front of public-facing servers (with a public IP and open ports 80/443)
    to terminate TLS, route HTTP/HTTPS/gRPC traffic, and load-balance across backends.
    Examples: Caddy, Nginx, Traefik, HAProxy, Envoy, Sozu, and Cloudflare Pingora (a Rust framework for building custom proxies).
-2. **NAT-Traversal / Tunneling Reverse Proxies**:
+1. **NAT-Traversal / Tunneling Reverse Proxies**:
    Expose local services running behind a NAT or firewall without opening inbound router ports,
    by maintaining an outbound connection from the local machine to a public relay server.
    Examples: frp, rathole, Cloudflare Tunnel (`cloudflared`), Tailscale Funnel, and ngrok.
@@ -229,18 +229,33 @@ widths: 12 8 10 6 6 12 16 14 7 8 8
 - **[ngrok](https://ngrok.com/)**: Managed developer tunneling service with request inspection and replay; convenient for quick webhook testing.
 
 [^at-caddy]: Built-in automatic ACME (Let's Encrypt / ZeroSSL) provisioning and renewal.
+
 [^at-nginx]: Requires external ACME tooling such as `certbot` or `acme.sh`.
+
 [^at-traefik]: Built-in `certificatesResolvers` ACME support.
+
 [^at-haproxy]: Requires external ACME tooling (e.g., `acme.sh` + reload/socket update).
+
 [^at-envoy]: Typically delegated to the control plane / SDS (e.g., cert-manager + Istio).
+
 [^at-pingora]: Framework only; TLS certificate management must be wired in Rust code.
+
 [^at-sozu]: Certificates are supplied via configuration/socket commands rather than built-in ACME.
+
 [^at-frp]: Supports TLS between `frpc`/`frps` and `https2http` plugins, but does not auto-provision public ACME certs.
+
 [^at-rathole]: Supports Noise/TLS transport encryption, not public ACME web certs.
+
 [^sh-cloudflared]: The `cloudflared` daemon is open-source, but the Cloudflare Tunnel edge relay is managed.
+
 [^at-cloudflared]: Automatic TLS termination on Cloudflare's edge.
+
 [^sh-tailscale]: The Tailscale client is open-source, but the Funnel ingress relay and coordination plane are managed.
+
 [^at-tailscale]: Automatic TLS certificates for `*.ts.net` domains.
+
 [^sh-ngrok]: Managed SaaS; the legacy open-source v1 repository (`inconshreveable/ngrok`) is archived.
+
 [^at-ngrok]: Automatic TLS termination on ngrok's edge.
+
 [^pop-ngrok]: Closed-source v3 agent/service; the archived v1 repository has ~24.4k ★.

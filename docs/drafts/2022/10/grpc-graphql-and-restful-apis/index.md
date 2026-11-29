@@ -1,7 +1,7 @@
 ---
 title: gRPC GraphQL and RESTful APIs
-created: 2022-10-09 00:34:09
-date: '2026-11-25T00:55:00-08:00'
+created: '2022-10-09T00:34:09-07:00'
+date: '2026-11-28T23:40:32-08:00'
 authors:
   - bendu
 label: grpc-graphql-and-restful-apis
@@ -104,4 +104,5 @@ widths: 20 26 27 27
 - [gRPC vs GraphQL vs REST? What's the best API Technology for Golang?](https://www.youtube.com/watch?v=opVobybT_1w)
 
 [^gql-cache]: Typically `POST /graphql`, which bypasses standard HTTP caching; requires persisted queries (`GET`) or a client-side cache such as Apollo or Relay.
+
 [^grpc-web]: Browsers lack direct access to raw HTTP/2 trailers; requires gRPC-Web, Connect, or an Envoy proxy.

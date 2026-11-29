@@ -1,7 +1,7 @@
 ---
 title: The Label Widget in Tkinter
-created: 2020-04-12 09:53:35
-date: 2026-04-13 23:15:24.047391
+created: '2020-04-12T09:53:35-07:00'
+date: '2026-11-28T23:40:30-08:00'
 authors:
   - bendu
 label: the-label-widget-in-tkinter
@@ -50,6 +50,7 @@ when the label is created.
 
 ```python
 import tkinter as tk
+
 var_text = tk.StringVar()
 label = Label(root, textvariable=var_text)
 label.pac()

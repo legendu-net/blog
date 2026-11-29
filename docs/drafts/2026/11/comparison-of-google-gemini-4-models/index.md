@@ -1,7 +1,7 @@
 ---
 title: Comparison of Google Gemini 4 Models
 created: '2026-11-25T10:28:23.671571-08:00'
-date: '2026-11-25T10:28:23.671580-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: comparison-of-google-gemini-4-models
@@ -43,9 +43,9 @@ tags:
 Google rolled out the Gemini 4 lineup within six weeks in late 2026:
 
 1. **2026-10-13 — Gemini 4 Argon:** Released first as the original Gemini 4 frontier model.
-2. **2026-11-10 — Gemini 4 Carbon:** Released next as a heavier, higher-ceiling flagship model above Argon.
-3. **2026-11-12 — Gemini 4 Hydrogen:** Released as the fast, lightweight Flash-tier model.
-4. **2026-11-18 — Gemini 4 Neon:** Released as a newer, faster mid-tier workhorse adapted from Carbon.
+1. **2026-11-10 — Gemini 4 Carbon:** Released next as a heavier, higher-ceiling flagship model above Argon.
+1. **2026-11-12 — Gemini 4 Hydrogen:** Released as the fast, lightweight Flash-tier model.
+1. **2026-11-18 — Gemini 4 Neon:** Released as a newer, faster mid-tier workhorse adapted from Carbon.
 
 ```{list-table} Google Gemini 4 Model Tiers
 ---

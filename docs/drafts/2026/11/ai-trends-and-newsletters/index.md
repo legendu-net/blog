@@ -1,7 +1,7 @@
 ---
 title: AI Trends and Newsletters
 created: '2026-11-23T19:41:23.813621-08:00'
-date: '2026-11-24T22:55:00-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: ai-trends-and-newsletters
@@ -25,8 +25,8 @@ If you enjoy [Rust Trends](https://rust-trends.com/) (a biweekly, developer-firs
 For **low-hype, engineering-first, high-signal** AI curation:
 
 1. **[Latent Space](https://latent.space/)** — Closest in **AI-engineering & ecosystem focus** (agents, inference/infra, dev tools, and model releases). Subscribe to weekly deep dives/podcasts and opt out of daily AINews if you want low inbox volume.
-2. **[Ahead of AI](https://magazine.sebastianraschka.com/)** — Closest in **calm cadence (biweekly–monthly) & technical rigor** (LLM architectures, training/post-training, and paper syntheses with zero hype).
-3. **[Simon Willison's Newsletter](https://simonwillison.substack.com/)** — Closest in **pragmatic developer tooling** (hands-on LLM/agent workflows, CLI tools, and engineering notes from `simonwillison.net`).
+1. **[Ahead of AI](https://magazine.sebastianraschka.com/)** — Closest in **calm cadence (biweekly–monthly) & technical rigor** (LLM architectures, training/post-training, and paper syntheses with zero hype).
+1. **[Simon Willison's Newsletter](https://simonwillison.substack.com/)** — Closest in **pragmatic developer tooling** (hands-on LLM/agent workflows, CLI tools, and engineering notes from `simonwillison.net`).
 
 ## Comparison of Active AI Newsletters and Digests
 

@@ -1,7 +1,7 @@
 ---
 title: Skills for AI Agents
 created: '2026-04-28T22:28:33.673249-07:00'
-date: '2026-11-15T09:29:59-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: skills-for-ai-agents
@@ -80,15 +80,16 @@ Exposing internal helper steps as standalone skills wastes context tokens and ri
    - Only one parent skill uses it.
    - Users should never invoke it standalone.
    - You want progressive disclosure—loaded on demand only when the parent skill enters that branch—with zero global catalog overhead (e.g., `deep-design/references/adversarial_design_critic.md` and `simplicity_auditor.md` in a personal skill setup).
-2. **Use a standalone sub-skill when**:
+1. **Use a standalone sub-skill when**:
    - Multiple parent skills or human users invoke it independently (e.g., `plan-exec-review` or `compare-tools`).
    - It has its own clear user-facing trigger boundary, independent lifecycle, or bundled scripts/tooling.
-3. **Use a shared script or module when**:
+1. **Use a shared script or module when**:
    - Multiple skills only share deterministic logic (not prompt instructions)—extract a Python/shell module instead of duplicating prompts or creating a thin wrapper skill.
 
 ```{list-table} Sub-Skill vs. Reference Sub-Prompt vs. Shared Script
-:header-rows: 1
-
+---
+header-rows: 1
+---
 * - Pattern
   - When to Use
   - Global Catalog Cost

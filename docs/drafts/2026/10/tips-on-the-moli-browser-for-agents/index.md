@@ -1,7 +1,7 @@
 ---
 title: Tips on the Moli Browser for Agents
 created: '2026-10-17T16:56:57.509864-07:00'
-date: '2026-11-23T05:45:00-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: tips-on-the-moli-browser-for-agents
@@ -108,7 +108,7 @@ widths: 24 38 38
 Because Moli and BrowserOS Neo optimize for opposite ends of the browser spectrum, they pair well in an agent stack:
 
 1. **Tier 1 — Moli (Fast Path)**: Route public web fetches, documentation lookups, search-result extraction, and stateless scraping to Moli (`moli fetch --dump markdown` or Playwright over CDP). Most text-heavy pages succeed in milliseconds at a fraction of Chromium's RAM.
-2. **Tier 2 — BrowserOS Neo (Compatibility & Auth Path)**: Escalate to `browseros-neo` whenever a task fails in Moli due to heavy SPA/Canvas rendering, anti-bot gates, or when the task requires your persistent signed-in sessions, direct file downloads, or `request_human_help` for 2FA/CAPTCHA.
+1. **Tier 2 — BrowserOS Neo (Compatibility & Auth Path)**: Escalate to `browseros-neo` whenever a task fails in Moli due to heavy SPA/Canvas rendering, anti-bot gates, or when the task requires your persistent signed-in sessions, direct file downloads, or `request_human_help` for 2FA/CAPTCHA.
 
 ## References
 
@@ -118,10 +118,17 @@ Because Moli and BrowserOS Neo optimize for opposite ends of the browser spectru
 - [Lexmount Browser](https://browser.lexmount.com/)
 
 [^gui-moli]: Headless-only; supports on-demand software screenshots and PDFs via `--layout`.
+
 [^gui-browseros]: Full desktop Chromium browser (`browseros-neo` opens agent tabs in the background without stealing focus).
+
 [^prof-moli]: Supports `--profile-dir` and `--cookie` for programmatic state, but is not an interactive desktop profile with saved user logins.
+
 [^prof-browseros]: Dedicated persistent Chromium profile with live signed-in sessions, cookies, and saved credentials.
+
 [^bat-moli]: Via Playwright/Puppeteer scripts connected over CDP or WebDriver BiDi.
+
 [^bat-browseros]: Via the `run` MCP tool (executes multi-step JS workflows in a single call) and `run_skill`.
+
 [^hitl-browseros]: Built-in `request_human_help` / `await_human_help` MCP tools for 2FA, CAPTCHAs, or manual approvals.
+
 [^lang-browseros]: Companion services and CLI in Rust/TypeScript on top of a C++ Chromium fork.

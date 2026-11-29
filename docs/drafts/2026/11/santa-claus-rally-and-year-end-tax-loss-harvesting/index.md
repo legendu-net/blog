@@ -1,7 +1,7 @@
 ---
 title: Santa Claus Rally and Year-End Tax-Loss Harvesting
 created: '2026-11-25T01:20:31.106618-08:00'
-date: '2026-11-25T01:21:00-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: santa-claus-rally-and-year-end-tax-loss-harvesting
@@ -37,9 +37,9 @@ It is strictly defined as a **7-trading-day window**:
 ### Proposed Drivers
 
 1. **Subsiding tax-loss selling:** Most tax-motivated selling wraps up earlier in December, removing downward pressure on beaten-down stocks.
-2. **Lighter institutional volume:** Many institutional traders and portfolio managers are away for the holidays, leaving retail and automated flows to have a larger marginal impact.
-3. **Institutional window dressing:** Fund managers may rebalance toward recent winners before year-end reporting.
-4. **Year-end bonuses and holiday sentiment:** Year-end cash inflows and generally optimistic seasonal sentiment can support buying demand.
+1. **Lighter institutional volume:** Many institutional traders and portfolio managers are away for the holidays, leaving retail and automated flows to have a larger marginal impact.
+1. **Institutional window dressing:** Fund managers may rebalance toward recent winners before year-end reporting.
+1. **Year-end bonuses and holiday sentiment:** Year-end cash inflows and generally optimistic seasonal sentiment can support buying demand.
 
 ## Selling Losing Stocks at Year-End to Save Taxes (Tax-Loss Harvesting)
 
@@ -53,9 +53,9 @@ Under IRS Form 8949 and Schedule D rules, realized capital losses offset gains a
 1. **Same-term netting first:**
    - **Short-term losses** (held 1 year or less) first offset **short-term capital gains** (which are otherwise taxed at higher ordinary income rates).
    - **Long-term losses** (held more than 1 year) first offset **long-term capital gains**.
-2. **Cross-term netting:** Any remaining net loss in one category offsets net gains in the other category.
-3. **Up to $3,000 against ordinary income:** If your total capital losses exceed your total capital gains, you can deduct up to **$3,000 per year** ($1,500 if Married Filing Separately) of the excess net loss against ordinary income (such as wages, salaries, or interest).
-4. **Indefinite carryforward:** Any remaining net capital loss beyond the $3,000 annual limit is not lost—it **carries forward indefinitely** to future tax years until exhausted.
+1. **Cross-term netting:** Any remaining net loss in one category offsets net gains in the other category.
+1. **Up to $3,000 against ordinary income:** If your total capital losses exceed your total capital gains, you can deduct up to **$3,000 per year** (\$1,500 if Married Filing Separately) of the excess net loss against ordinary income (such as wages, salaries, or interest).
+1. **Indefinite carryforward:** Any remaining net capital loss beyond the \$3,000 annual limit is not lost—it **carries forward indefinitely** to future tax years until exhausted.
 
 ### The 30-Day Wash Sale Rule (61-Day Window)
 

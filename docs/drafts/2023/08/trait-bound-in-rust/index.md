@@ -1,7 +1,7 @@
 ---
 title: Trait Bound in Rust
-created: 2023-08-29 10:33:58
-date: 2026-04-13 23:14:27.307540
+created: '2023-08-29T10:33:58-07:00'
+date: '2026-11-28T23:40:32-08:00'
 authors:
   - bendu
 label: trait-bound-in-rust
@@ -54,13 +54,9 @@ My last piece of advice on propagating 'where' bounds implicitly is that only su
 Let's take a look, how HashMap is defined in std
 
 ```rust
-
 pub struct HashMap<K, V, S = RandomState> {
-
-base: base::HashMap<K, V, S>,
-
+    base: base::HashMap<K, V, S>,
 }
-
 ```
 
 As you can see, there are no trait bounds on the generics. They are on impls - you could create HashMap with anything you want, but you cannot do anything useful with if, it K is not Hash.
@@ -72,23 +68,16 @@ All types would be type checked in a trait resolution, so if at the end some tra
 In your code
 
 ```rust
-
 #[derive(Clone)]
 
 struct Driver<D>
-
 where
+    D: Db + Clone + Send + Sync + 'static,
 
-D: Db + Clone + Send + Sync + 'static,
-
-D::Tx: Tx + Send + Sync + 'static,
-
+    D::Tx: Tx + Send + Sync + 'static,
 {
-
-db: D,
-
+    db: D,
 }
-
 ```
 
 Could become

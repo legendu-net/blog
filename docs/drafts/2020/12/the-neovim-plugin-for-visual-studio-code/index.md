@@ -1,7 +1,7 @@
 ---
 title: The Neovim Plugin for Visual Studio Code
 created: '2020-12-10T23:23:59-08:00'
-date: '2026-08-11T22:19:25-07:00'
+date: '2026-11-28T23:40:30-08:00'
 authors:
   - bendu
 label: the-neovim-plugin-for-visual-studio-code
@@ -35,28 +35,28 @@ https://github.com/asvetliakov/vscode-neovim
    You can also do this by editing the settings file directly.
 
    ```json
-    {
-        "terminal.integrated.commandsToSkipShell": [
-            "-workbench.action.quickOpen"
-        ],
-        "editor.fontSize": 12,
-        "editor.detectIndentation": false,
-        "editor.suggestSelection": "first",
-        "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
-        "autoDocstring.docstringFormat": "sphinx",
-        "keyboard.dispatch": "keyCode",
-        "workbench.startupEditor": "newUntitledFile",
-        "python.linting.mypyEnabled": false,
-        "python.linting.pylintArgs": [
-            "--extension-pkg-whitelist=numpy,cv2,pyspark",
-            "--generated-members=cv2.*,pyspark.*",
-            "--ignored-modules=pyspark.sql.functions"
-        ],
-        "extensions.autoUpdate": false,
-        "workbench.colorTheme": "Default Dark+",
-        "python.formatting.provider": "yapf",
-        "vscode-neovim.neovimPath": "/usr/bin/nvim"
-    }
+   {
+     "terminal.integrated.commandsToSkipShell": [
+       "-workbench.action.quickOpen"
+     ],
+     "editor.fontSize": 12,
+     "editor.detectIndentation": false,
+     "editor.suggestSelection": "first",
+     "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+     "autoDocstring.docstringFormat": "sphinx",
+     "keyboard.dispatch": "keyCode",
+     "workbench.startupEditor": "newUntitledFile",
+     "python.linting.mypyEnabled": false,
+     "python.linting.pylintArgs": [
+       "--extension-pkg-whitelist=numpy,cv2,pyspark",
+       "--generated-members=cv2.*,pyspark.*",
+       "--ignored-modules=pyspark.sql.functions"
+     ],
+     "extensions.autoUpdate": false,
+     "workbench.colorTheme": "Default Dark+",
+     "python.formatting.provider": "yapf",
+     "vscode-neovim.neovimPath": "/usr/bin/nvim"
+   }
    ```
 
 ## Tips

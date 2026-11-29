@@ -1,7 +1,7 @@
 ---
 title: Thread-Local Storage for Rayon
-created: 2023-07-05 09:24:27
-date: '2026-11-24T22:05:30-08:00'
+created: '2023-07-05T09:24:27-07:00'
+date: '2026-11-28T23:40:32-08:00'
 authors:
   - bendu
 label: thread-local-storage-for-rayon
@@ -28,23 +28,24 @@ tags:
    For example, if you store a `BufWriter` in thread-local storage,
    the last buffered output might not be flushed before the program exits.
    You have to either:
+
    1. (not recommended) manually flush, or
-   2. (recommended) swap out the `BufWriter` from `RefCell<Option<BufWriter<_>>>` (e.g., `bw.borrow_mut().take()` or `bw.replace(None)`) so that you take ownership of it and allow it to be dropped immediately.
+   1. (recommended) swap out the `BufWriter` from `RefCell<Option<BufWriter<_>>>` (e.g., `bw.borrow_mut().take()` or `bw.replace(None)`) so that you take ownership of it and allow it to be dropped immediately.
       This is good practice anyway because you want to release handles to files as soon as they are no longer used, and free large scratch buffers rather than keeping them allocated on idle worker threads.
 
-2. **Work-stealing and `RefCell` re-entrancy panics:**
+1. **Work-stealing and `RefCell` re-entrancy panics:**
    Rayon uses a work-stealing scheduler.
    If code currently holding a `RefCell::borrow_mut()` on a `thread_local!` variable calls back into Rayon
    (nested parallelism such as `rayon::join` or an inner `.par_iter()`),
    the same worker thread may steal another task that tries to `borrow_mut()` the same thread-local `RefCell`,
    causing a runtime `BorrowMutError` panic.
 
-3. **No task affinity and cross-job state leakage:**
+1. **No task affinity and cross-job state leakage:**
    Successive items or chunks are not guaranteed to execute on the same worker thread,
    and thread-local state persists across unrelated parallel jobs on the global pool
    unless you explicitly reset or drain it after each job.
 
-4. **Custom `ThreadPool` vs. the global pool:**
+1. **Custom `ThreadPool` vs. the global pool:**
    Unlike the global pool, dropping a custom `rayon::ThreadPool` signals its worker threads to shut down (without blocking to join them),
    so `std::thread_local!` destructors run asynchronously as those worker threads exit rather than synchronously when the `ThreadPool` value is dropped.
    Even then, draining or resetting TLS between jobs on a reused custom pool is still necessary.
@@ -79,12 +80,14 @@ be used with thread-local storage, and can it return a `Vec<RefCell<T>>` to circ
       });
 
       // Drain every worker thread's TLS buffer.
-      let per_thread_chunks: Vec<Vec<usize>> = rayon::broadcast(|_| {
-          ACCUM.with(|cell| std::mem::take(&mut *cell.borrow_mut()))
-      });
+      let per_thread_chunks: Vec<Vec<usize>> =
+          rayon::broadcast(|_| ACCUM.with(|cell| std::mem::take(&mut *cell.borrow_mut())));
 
       let total_items: usize = per_thread_chunks.iter().map(|c| c.len()).sum();
-      println!("Collected {total_items} items across {} worker threads", per_thread_chunks.len());
+      println!(
+          "Collected {total_items} items across {} worker threads",
+          per_thread_chunks.len()
+      );
   }
   ```
 
@@ -109,7 +112,7 @@ be used with thread-local storage, and can it return a `Vec<RefCell<T>>` to circ
        .sum();
    ```
 
-2. **The `thread_local` crate (`thread_local::ThreadLocal<T>`):**
+1. **The `thread_local` crate (`thread_local::ThreadLocal<T>`):**
    Unlike `std::thread_local!`, `thread_local::ThreadLocal<T>` ties the lifetime of all per-thread values to the `ThreadLocal` object itself rather than to OS thread exit.
    When the `ThreadLocal` instance is dropped (or consumed via `into_iter()`), every thread's value is dropped or collected cleanly—no `rayon::broadcast` teardown required.
 

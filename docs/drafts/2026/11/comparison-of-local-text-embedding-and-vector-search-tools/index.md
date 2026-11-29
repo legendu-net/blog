@@ -1,7 +1,7 @@
 ---
 title: Comparison of Local Text Embedding and Vector Search Tools
 created: '2026-11-25T11:26:55.592364-08:00'
-date: '2026-11-25T11:26:55.592373-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: comparison-of-local-text-embedding-and-vector-search-tools
@@ -26,7 +26,7 @@ tags:
   **[FAISS](https://github.com/facebookresearch/faiss)** does *not* generate embeddings — it only indexes and searches vectors that have already been computed.
 - **For small-to-medium local corpora (~1k–50k documents), FAISS is usually overkill.**
   For example, ~2,200 documents with 384-dimensional `float32` embeddings occupy only **~3.4 MB** in RAM.
-  Exact cosine similarity via `numpy` (`E @ q`) runs in **<2 ms** with zero extra dependencies
+  Exact cosine similarity via `numpy` (`E @ q`) runs in **\<2 ms** with zero extra dependencies
   and avoids synchronizing a separate FAISS index file with a SQLite metadata store on edits or deletes.
 - **Recommended default for local document indexing (e.g., tag/cross-reference suggestions):**
   Use **[fastembed](https://github.com/qdrant/fastembed)** (`BAAI/bge-small-en-v1.5` via ONNX Runtime)
@@ -45,9 +45,9 @@ it helps to separate them into three distinct layers:
 1. **Embedding generation (text → vector):**
    `fastembed`, `model2vec`, `sentence-transformers`, `ollama`, `scikit-learn` (TF-IDF).
    FAISS cannot replace this layer; you still need one of these tools to produce vectors.
-2. **Vector indexing & similarity search (vector → top-K neighbors):**
+1. **Vector indexing & similarity search (vector → top-K neighbors):**
    **`FAISS`**, `sqlite-vec`, plain `numpy`. This is the layer where FAISS competes.
-3. **All-in-one pipelines (embed + index + query):**
+1. **All-in-one pipelines (embed + index + query):**
    `txtai` (which wraps FAISS as its default ANN backend) and `llm` (`llm embed` / `similar`).
 
 ## Embedding Generation Tools
@@ -192,10 +192,10 @@ combining local embeddings with an optional low-tier LLM avoids both high token 
 
 1. **Incremental SQLite cache (`content_sha256`):**
    Store `(doc_path, content_sha256, embedding BLOB)` in a standalone SQLite database so only new or modified documents are re-embedded.
-2. **Stage 1 — Local retrieval ($0 tokens):**
+1. **Stage 1 — Local retrieval (\$0 tokens):**
    Compute nearest neighbors locally with `numpy` (or `sqlite-vec` / `FAISS` at larger scale)
    to surface candidate cross-references and weighted kNN tag votes.
-3. **Stage 2 — Optional low-tier LLM reranking (gradual batches):**
+1. **Stage 2 — Optional low-tier LLM reranking (gradual batches):**
    Pass only the target document plus its top-K local neighbors (~1k tokens/document)
    to a fast, low-cost model when higher-precision curation is desired.
 
@@ -207,10 +207,17 @@ combining local embeddings with an optional low-tier LLM avoids both high token 
 - [FAISS Wiki — Guidelines to Choose an Index](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index)
 
 [^m2v-sem]: Distilled static embeddings are ultra-fast on CPU with minimal footprint, with slightly lower semantic nuance than full transformer models like BGE.
+
 [^tfidf-sem]: Lexical TF-IDF + cosine similarity; fast and zero-ML, but misses synonyms and conceptual matches (e.g., *Podman* vs. *Docker*).
+
 [^np-meta]: Metadata, `content_sha256` hashes, and `float32` vector BLOBs live in one SQLite DB; cosine similarity runs in RAM via `numpy`.
+
 [^sv-meta]: Runs as a SQLite extension inside the same DB file as document metadata and hashes.
+
 [^faiss-meta]: Stores vectors and integer IDs only; requires a separate metadata store (e.g., SQLite) and ID-sync logic on updates/deletes.
+
 [^faiss-ann]: Supports IVF, PQ, HNSW, and optional GPU acceleration (`faiss-gpu`).
+
 [^txtai-ann]: Uses FAISS as its default ANN backend while bundling embedding models and metadata storage.
+
 [^llm-emb]: Supports local embedding plugins via `llm embed` and similarity lookup via `llm similar`.

@@ -1,7 +1,7 @@
 ---
 title: Fix SSH Tunnel Freezes While Internet Is Working
 created: '2026-11-22T17:26:05.663530-08:00'
-date: '2026-11-22T17:26:05.663538-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: fix-ssh-tunnel-freezes-while-internet-is-working
@@ -56,8 +56,9 @@ If your terminal is completely unresponsive and ignores `Ctrl+C`:
 ## Diagnosis
 
 ```{list-table}
-:header-rows: 1
-
+---
+header-rows: 1
+---
 * - When does it freeze?
   - Likely cause
   - Fix

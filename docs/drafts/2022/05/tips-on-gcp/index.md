@@ -1,7 +1,7 @@
 ---
 title: Tips on GCP
 created: '2022-05-09T23:39:30-07:00'
-date: '2026-11-25T03:20:00-08:00'
+date: '2026-11-28T23:40:31-08:00'
 authors:
   - bendu
 label: tips-on-gcp
@@ -48,12 +48,12 @@ gcloud auth application-default login
 
 ## Core Compute Services
 
-| GCP Service | Workload Model | Deployment Unit | AWS Equivalent | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Compute Engine** | IaaS virtual machines | VM image / OS disk | EC2 | Full OS control; use [Spot VMs](https://cloud.google.com/spot-vms/) for fault-tolerant, lower-cost workloads |
-| **Cloud Run** | Serverless containers | Container image (OCI / Dockerfile) | ECS / Fargate | Scales to zero; supports HTTP, gRPC, WebSockets, GPUs, and arbitrary runtimes |
-| **Cloud Run functions** *(formerly Cloud Functions)* | Function-as-a-Service (FaaS) | Source code + handler entry point | Lambda | Event/HTTP handlers; Google builds the container via Buildpacks on Cloud Run |
-| **App Engine** | Managed PaaS | App source + `app.yaml` | Elastic Beanstalk | Opinionated web app hosting; Cloud Run is preferred for most new workloads |
+| GCP Service                                          | Workload Model               | Deployment Unit                    | AWS Equivalent    | Notes                                                                                                        |
+| :--------------------------------------------------- | :--------------------------- | :--------------------------------- | :---------------- | :----------------------------------------------------------------------------------------------------------- |
+| **Compute Engine**                                   | IaaS virtual machines        | VM image / OS disk                 | EC2               | Full OS control; use [Spot VMs](https://cloud.google.com/spot-vms/) for fault-tolerant, lower-cost workloads |
+| **Cloud Run**                                        | Serverless containers        | Container image (OCI / Dockerfile) | ECS / Fargate     | Scales to zero; supports HTTP, gRPC, WebSockets, GPUs, and arbitrary runtimes                                |
+| **Cloud Run functions** *(formerly Cloud Functions)* | Function-as-a-Service (FaaS) | Source code + handler entry point  | Lambda            | Event/HTTP handlers; Google builds the container via Buildpacks on Cloud Run                                 |
+| **App Engine**                                       | Managed PaaS                 | App source + `app.yaml`            | Elastic Beanstalk | Opinionated web app hosting; Cloud Run is preferred for most new workloads                                   |
 
 ### Cloud Run vs. Cloud Run functions (formerly Cloud Functions)
 

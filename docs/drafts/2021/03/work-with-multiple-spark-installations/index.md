@@ -1,7 +1,7 @@
 ---
 title: Work with Multiple Spark Installations
 created: '2021-03-30T16:28:59-07:00'
-date: '2026-08-11T22:19:24-07:00'
+date: '2026-11-28T23:40:31-08:00'
 authors:
   - bendu
 label: work-with-multiple-spark-installations
@@ -28,12 +28,16 @@ Remove or reset the environment variable `HADOOP_CONF_DIR` resolves the issue.
 
 ```python
 import os
+
 os.environ["HADOOP_CONF_DIR"] = ""
 import findspark
+
 findspark.init("/opt/spark-3.1.1-bin-hadoop3.2/")
 from pyspark.sql import SparkSession, DataFrame
-spark = SparkSession.builder.appName("PySpark_Notebook") \
-    .enableHiveSupport().getOrCreate()
+
+spark = (
+    SparkSession.builder.appName("PySpark_Notebook").enableHiveSupport().getOrCreate()
+)
 ...
 ```
 

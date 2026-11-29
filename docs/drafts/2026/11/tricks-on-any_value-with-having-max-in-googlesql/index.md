@@ -1,7 +1,7 @@
 ---
 title: Tricks on ANY_VALUE with HAVING MAX in GoogleSQL
 created: '2026-11-24T21:32:31.659080-08:00'
-date: '2026-11-24T21:32:31.659089-08:00'
+date: '2026-11-28T23:40:34-08:00'
 authors:
   - bendu
 label: tricks-on-any_value-with-having-max-in-googlesql
@@ -31,12 +31,12 @@ If multiple rows tie for the maximum `ts`,
 GoogleSQL skips rows where `c1` is `NULL` (as if `IGNORE NULLS` were set)
 and nondeterministically picks one of the remaining tied rows.
 
-| Engine / Dialect | Equivalent Function |
-| :--- | :--- |
-| GoogleSQL / BigQuery | `ANY_VALUE(x HAVING MAX y)` or `MAX_BY(x, y)` |
-| DuckDB / Spark SQL / Trino / Snowflake | `MAX_BY(x, y)` |
-| ClickHouse | `argMax(x, y)` |
-| PostgreSQL | `DISTINCT ON`, `ORDER BY y DESC LIMIT 1`, or `FIRST_VALUE` |
+| Engine / Dialect                       | Equivalent Function                                        |
+| :------------------------------------- | :--------------------------------------------------------- |
+| GoogleSQL / BigQuery                   | `ANY_VALUE(x HAVING MAX y)` or `MAX_BY(x, y)`              |
+| DuckDB / Spark SQL / Trino / Snowflake | `MAX_BY(x, y)`                                             |
+| ClickHouse                             | `argMax(x, y)`                                             |
+| PostgreSQL                             | `DISTINCT ON`, `ORDER BY y DESC LIMIT 1`, or `FIRST_VALUE` |
 
 ## Watch Out for `NULL` in `ts`
 
@@ -45,12 +45,14 @@ When using `ANY_VALUE(c1 HAVING MAX ts)`, be careful if `ts` can be `NULL`:
 1. **Rows with `ts IS NULL` are ignored by `HAVING MAX`:**
    `HAVING MAX ts` evaluates the maximum over non-`NULL` values of `ts`.
    If *all* rows in a group have `ts IS NULL`, the result is `NULL`.
-2. **A `NULL` `c1` on the winning row(s) still returns `NULL`:**
+
+1. **A `NULL` `c1` on the winning row(s) still returns `NULL`:**
    `HAVING MAX ts` narrows the candidate rows to those with the maximum `ts` *first*,
    and `ANY_VALUE` selects from that restricted pool (preferring non-`NULL` `c1` values if any exist among the tied rows).
    If *every* row tied at the maximum `ts` has `c1 IS NULL`,
    the function returns `NULL` rather than falling back to an earlier row with a non-`NULL` `c1`.
-3. **Guarding `NULL` timestamps:**
+
+1. **Guarding `NULL` timestamps:**
    If you want `NULL` timestamps treated as the earliest possible time (so non-`NULL` timestamps always win,
    while still allowing a `NULL`-timestamp row to be picked if no non-`NULL` timestamp exists),
    use `COALESCE` with a minimum sentinel timestamp such as `TIMESTAMP '0001-01-01 00:00:00 UTC'`:
@@ -99,7 +101,7 @@ To prevent leaking a post-`t` value when using a sentinel timestamp—or when yo
 (such as `0`) whenever no row satisfies `ts <= t`—transform **both** arguments:
 
 1. Map timestamps `> t` to a smaller sentinel timestamp that will not appear in the database.
-2. Map values `c1` corresponding to timestamps `> t` to `NULL` or a default/smallest value.
+1. Map values `c1` corresponding to timestamps `> t` to `NULL` or a default/smallest value.
 
 Note that when the masked value is `NULL`, this produces the same result as Trick 1's `IF(ts <= t, ts, NULL)`;
 Trick 2 is mainly useful when you want an explicit non-`NULL` fallback value such as `0`.

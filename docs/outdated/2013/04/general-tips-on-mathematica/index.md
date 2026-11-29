@@ -1,7 +1,7 @@
 ---
 title: General Tips on Mathematica
 created: '2013-04-25T21:27:34-07:00'
-date: '2026-11-15T12:20:05-08:00'
+date: '2026-11-29T00:28:23-08:00'
 authors:
   - bendu
 label: general-tips-on-mathematica
@@ -423,7 +423,7 @@ many different ways, but none of them worked.
 
 1. the result of ParallelTable is the same as Table except for side effect of computation.
 
-1. `parallize[table[]]`
+1. `Parallelize[Table[]]`
 
 1. use "" for string instead of ‘’
 

@@ -1,7 +1,7 @@
 ---
 title: Send Emails in Python
 created: '2020-01-29T22:18:53-08:00'
-date: '2026-11-15T09:23:48-08:00'
+date: '2026-11-29T00:28:21-08:00'
 authors:
   - bendu
 label: send-emails-in-python
@@ -72,7 +72,7 @@ notifiers.get_notifier("email").notify(
     host="smtp.domain.com",
     username="user_name_if_needed",
     password="password_if_needed",
-    attachements=["/path/to/file1", "/path/to/file2"]
+    attachments=["/path/to/file1", "/path/to/file2"]
 )
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: Questions on SQL
 created: '2014-06-15T12:10:03-07:00'
-date: '2026-11-15T09:17:10-08:00'
+date: '2026-11-29T00:28:21-08:00'
 authors:
   - bendu
 label: questions-on-sql
@@ -90,7 +90,7 @@ tags:
    You want to avoid it.
 
 1. what is the difference between cast and convert in transaction-SQL (MS SQL)?
-   sql: some expression is used multiple times, is it better to define it as a column alias and then use it? Better alternative? nad temp volatile volumn?
+   sql: some expression is used multiple times, is it better to define it as a column alias and then use it? Better alternative? and temp volatile column?
 
 1. why cannot I create a view in Hopper?
 

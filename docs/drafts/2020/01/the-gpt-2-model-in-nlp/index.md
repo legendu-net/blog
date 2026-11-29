@@ -1,7 +1,7 @@
 ---
 title: The GPT-2 Model in NLP
 created: '2020-01-06T09:57:38-08:00'
-date: '2026-11-15T09:21:22-08:00'
+date: '2026-11-29T00:28:23-08:00'
 authors:
   - bendu
 label: the-gpt-2-model-in-nlp
@@ -20,7 +20,7 @@ tags:
 [Code for the paper "Language Models are Unsupervised Multitask Learners"](https://github.com/openai/gpt-2)
 
 The project
-[huggingface/transfomer](https://github.com/huggingface/transformers)
+[huggingface/transformers](https://github.com/huggingface/transformers)
 has implementation of transformer based models
 (such as
 [GPT-2](https://github.com/huggingface/transformers/blob/master/src/transformers/modeling_gpt2.py)

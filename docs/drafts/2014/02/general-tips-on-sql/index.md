@@ -1,7 +1,7 @@
 ---
 title: General Tips on SQL
 created: '2014-02-15T12:10:03-08:00'
-date: '2026-11-15T09:16:13-08:00'
+date: '2026-11-29T00:33:41-08:00'
 authors:
   - bendu
 label: general-tips-on-sql
@@ -191,7 +191,7 @@ tags:
 
 ## References
 
-- [Understand Execuation of SQL Statements](understand-execuation-of-sql-statements)
+- [](#understand-execution-of-sql-statements)
 
 - [Spark SQL](spark-sql)
 

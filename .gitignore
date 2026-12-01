@@ -32,3 +32,4 @@ urls.txt
 /.agents/skills/html-table-to-list-table
 /.agents/skills/triage-blog-posts
 /.agents/skills/update-blog-post
+/.claude/skills

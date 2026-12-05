@@ -1,7 +1,7 @@
 ---
 title: Develop a GUI Application in Rust
 created: '2020-10-03T21:36:53-07:00'
-date: '2026-11-24T22:30:00-08:00'
+date: '2026-12-04T18:05:00-08:00'
 authors:
   - bendu
 label: develop-a-gui-application-in-rust
@@ -15,14 +15,53 @@ tags:
   - Tauri
   - Iced
   - Slint
+  - egui
+  - GPUI
+  - Dioxus
+  - AI
 ---
 
 **Things on this page are fragmentary and immature notes/thoughts of the author. Please read with your own judgement!**
 
-## [tauri](use-tauri-to-build-a-desktop-application)
+## AI Era: Web-Based (Tauri) vs. Native Rust GUIs
+
+AI coding agents have dramatically lowered the "syntax tax" of native Rust GUI frameworks.
+If you want to build a desktop app in `Slint`, `Iced`, or `egui`,
+you no longer need to spend days memorizing a custom layout DSL or fighting boilerplate just to get a button on screen.
+
+However, the AI era has not made web-based stacks like Tauri obsolete—in fact, it cuts both ways and gives web-based UIs a new edge:
+
+- **Training data gravity:**
+  LLMs have seen orders of magnitude more HTML, CSS, Tailwind, React, and SolidJS than fast-moving Rust GUI crates
+  (which frequently break APIs across minor versions and involve tricky borrow-checker + UI state interactions).
+  An AI agent can routinely one-shot a polished, responsive web layout, whereas native Rust GUI code still sees more API hallucinations.
+- **The "missing widget" problem:**
+  Even when AI can write any syntax, it cannot conjure up mature, accessible built-in widgets out of thin air.
+  As highlighted in [Benchmarking GUI Frameworks](https://blog.zortax.de/posts/benchmarking-gui-frameworks),
+  native Rust toolkits still have notable widget gaps (for instance, `egui` lacked a built-in switch and `Iced` lacked a built-in menu or virtual list in the benchmark suite),
+  whereas Tauri can pull from battle-tested web component ecosystems that AI already knows well.
+- **Agentic feedback loops:**
+  Web UIs offer instant Hot Module Replacement (HMR) and a structured DOM that coding agents can inspect, screenshot, and iterate on in seconds.
+  Native Rust GUIs still have slower compile-check-run loops.
+
+At the same time, AI changes the equation for native Rust GUIs when **architecture** matters more than syntax:
+
+- **Lower barrier to native performance:**
+  Previously, teams defaulted to Electron or Tauri even for performance-sensitive tools because onboarding developers onto native Rust UI toolkits was too slow.
+  With AI handling much of the boilerplate, jumping straight to a native toolkit (`Iced`, `egui`, `Slint`, `Dioxus Native`, or `GPUI`) is far more viable when you want native OS integration, lower overhead, or tighter control over rendering and frame pacing.
+- **Hard architectural ceilings matter most:**
+  When AI writes most of the UI code, how familiar the syntax looks to humans matters less than the underlying engine's hard ceilings—memory overhead,
+  frame pacing under 144 Hz (a 6.9 ms frame budget), and how the framework scales to thousands of live UI elements.
+
+**Takeaway:**
+Syntax familiarity matters less to *humans* now, but still matters heavily to *LLMs*.
+For standard desktop apps, **Tauri + AI** remains an unbeatable speed-to-market combination;
+for dense, latency- or memory-sensitive tools, AI makes going **native Rust** (`Iced`, `egui`, `Slint`, `Dioxus Native`, `GPUI`) much less painful.
+
+## [tauri](#use-tauri-to-build-a-desktop-application)
 
 Please refer to
-[tauri](use-tauri-to-build-a-desktop-application)
+[tauri](#use-tauri-to-build-a-desktop-application)
 for more discussions.
 
 ## [dioxus](https://github.com/dioxuslabs/dioxus)
@@ -57,6 +96,17 @@ is a fast, productive UI framework for Rust from the creators of Zed.
 ## [iced](https://github.com/hecrj/iced)
 
 A cross-platform GUI library for Rust focused on simplicity and type-safety. Inspired by Elm.
+
+## [egui](https://github.com/emilk/egui)
+
+[egui](https://github.com/emilk/egui)
+is a simple, fast, and highly portable immediate-mode GUI library in pure Rust.
+Because it is immediate-mode and retains very little state between frames,
+it has a low memory footprint and fast page switches/teardowns,
+while its per-frame cost scales predictably and linearly with the total number of UI elements
+(as shown in [Benchmarking GUI Frameworks](https://blog.zortax.de/posts/benchmarking-gui-frameworks)).
+It integrates easily into existing Rust rendering pipelines and game engines,
+though complex desktop apps may need extra work for missing built-in widgets or custom layouts.
 
 ## [fltk-rs](https://github.com/fltk-rs/fltk-rs)
 
@@ -113,6 +163,8 @@ is an easy-to-use, 2D GUI library written entirely in Rust.
 is a Rust bindings for Dear ImGui.
 
 ## References
+
+- [Benchmarking GUI Frameworks](https://blog.zortax.de/posts/benchmarking-gui-frameworks)
 
 - [Async GUI in Rust](https://notgull.github.io/async-gui/)
 

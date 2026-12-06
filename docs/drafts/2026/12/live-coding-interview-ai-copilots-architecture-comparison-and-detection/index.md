@@ -11,7 +11,7 @@ tags:
   - coding interview
   - AI
   - copilot
-  - tool comparison
+  - tool
   - hiring
 ---
 
@@ -27,9 +27,11 @@ Real-time AI interview copilots generally fall into three form factors:
 1. **Real-Time Audio / Meeting Copilots** (e.g., **Final Round AI**, **LockedIn AI**, **ParakeetAI**, **Verve AI**, **Sensei AI**, **OfferGoose**): Broader career and interview suites combining live speech-to-text (STT) transcription, resume/STAR-story context, and coding or online-assessment (OA) overlays.
 1. **Open-Source BYOK Clones** (e.g., **Free-Cluely**, **Open-Cluely**, **Interview Corvus**, **Interview Coder OSS**): Free Electron, Tauri, or Python apps on GitHub using Bring-Your-Own-Key (OpenAI/Anthropic/Gemini) or local models (Ollama/Whisper).
 
-**Key takeaway:** While OS-level overlay exclusion reliably hides windows from standard browser tabs and video-call screen shares, **dedicated proctored desktop clients** (such as HackerRank Desktop App and Proctorio) scan running processes and block overlays, **coding platforms** (such as CoderPad and HackerRank) record keystroke and paste timelines, and **human interviewers** increasingly counter them via gaze and latency observation, "explain this line" probing, and a shift toward in-person or AI-allowed practical rounds.
+**Key takeaway:** While OS-level overlay exclusion hides windows from most standard browser-tab and video-call screen-share capture paths, **dedicated lockdown desktop clients** (such as HackerRank Desktop App, Respondus LockDown Browser, ProctorU Guardian Browser, and Examplify) scan running processes and block overlays, **coding platforms** (such as CoderPad and HackerRank) record keystroke and paste timelines, and **human interviewers** increasingly counter them via gaze and latency observation, "explain this line" probing, and a shift toward in-person or AI-allowed practical rounds.
 
 ## Tool Comparison
+
+Commercial pricing and open-source repository activity below reflect publicly listed vendor pages and GitHub metadata as of December 2026.
 
 ```{list-table} Live Coding Interview AI Copilots Comparison
 ---
@@ -56,7 +58,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y[^ic-stealth]
   - ~$299/mo or $799 lifetime
   - High cost; blocked by lockdown proctors
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Cluely](https://cluely.com)
@@ -67,7 +69,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y[^cl-stealth]
   - Free; $19.99/mo Pro; $149.99/mo Stealth
   - Stealth requires top $149.99/mo tier
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Interview Solver](https://interviewsolver.com)
@@ -78,7 +80,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - $59/mo or ~$149/quarter (10-msg trial)
   - Requires live audio/hotkey orchestration
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [LeetCode Wizard](https://leetcodewizard.io)
@@ -89,7 +91,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - €49/mo (~$54 USD); non-refundable
   - Narrow DSA focus; no audio copilot
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [ShadeCoder](https://shadecoder.com)
@@ -100,7 +102,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - Free (5 cr); $29–$39/wk; $49–$69/mo
   - Screen-focused; varies by proctor
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Ultracode AI](https://ultracode.ai)
@@ -111,7 +113,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - $799–$899 upfront lifetime (no refunds)
   - Very high upfront cost; strict no-refund
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Final Round AI](https://www.finalroundai.com)
@@ -122,7 +124,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y[^fr-stealth]
   - Free prep; ~$150/mo ($25/mo billed yearly)
   - Expensive monthly rate without annual commit
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [LockedIn AI](https://www.lockedinai.com)
@@ -133,7 +135,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - Free (5m blocks); ~$54.99/mo; ~$69.99 credits
   - Latency/accuracy depends on audio clarity
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [ParakeetAI](https://www.parakeet-ai.com)
@@ -144,7 +146,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - ~$25–$38/hr credits; ~$99.90–$149.90/mo
   - Pay-per-hour credits add up in long loops
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Verve AI](https://www.vervecopilot.com)
@@ -155,7 +157,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Y
   - Free (3 sessions); $44.99–$84.99/mo
   - Desktop app needed for OS-level stealth
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Sensei AI](https://www.senseiai.app)
@@ -166,7 +168,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - N[^sn-stealth]
   - Free (15m cuts); $89/mo ($24/mo yearly)
   - Browser-based; visible on full-screen share
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [OfferGoose](https://www.offergoose.cn)
@@ -177,11 +179,11 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Unknown
   - Minute packs (~$39.99–$199.99)
   - Less optimized for live IDE coding
-  - Proprietary
+  - N/A
   - Proprietary
   - N/A
 * - [Free-Cluely](https://github.com/Prat011/free-cluely)
-  - Active
+  - Active (last push 2026-04)
   - Desktop app (OSS)
   - Real-time meeting & interview
   - Both
@@ -192,7 +194,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Apache-2.0
   - ~1.7k ★
 * - [Open-Cluely](https://github.com/shubhamshnd/Open-Cluely)
-  - Active
+  - Active (last push 2026-09)
   - Desktop app (OSS)
   - DSA, OAs, technical interviews
   - Both
@@ -200,10 +202,10 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Free (BYOK / Ollama)
   - Smaller community; DIY maintenance
   - JavaScript
-  - Unknown
-  - ~202 ★
+  - None (no license file)
+  - ~205 ★
 * - [Interview Corvus](https://github.com/Afaneor/interview-corvus)
-  - Active
+  - Low activity (last push 2026-02)
   - Desktop app (OSS)
   - Screenshot coding solver
   - Screen
@@ -211,10 +213,10 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Free (BYOK)
   - Screenshot-only; DIY maintenance
   - Python
-  - Unknown
+  - None (no license file)
   - ~62 ★
 * - [Interview Coder OSS](https://github.com/ibttf/interview-coder)
-  - Low activity (last commit 2025)
+  - Inactive (last push 2025-09)
   - Desktop app (OSS)
   - Early OSS version of Interview Coder
   - Screen
@@ -222,7 +224,7 @@ widths: 12 8 10 12 8 6 12 12 6 6 8
   - Free (BYOK)
   - Unmaintained since Sep 2025
   - Unknown
-  - None
+  - None (no license file)
   - ~4.4k ★
 ```
 
@@ -233,11 +235,11 @@ Comparing the modern landscape against early approaches:
 1. **OS Display-Capture Exclusion (Why Desktop Apps Replaced Browser Extensions):**
    - **Browser extensions** can read DOM textboxes on LeetCode or HackerRank, **but** any UI injected into the webpage DOM is immediately visible to full-screen sharing and detectable by page scripts or DOM mutation checks.
    - Modern tools instead run as **native desktop overlays** (Electron, Tauri, or native Swift/C++) and set OS-level capture-exclusion flags:
-     - **macOS:** `[window setSharingType:NSWindowSharingNone]` instructs the macOS WindowServer to omit the window from screen-sharing and recording contexts.
-     - **Windows:** `SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE)` tells Windows Desktop Duplication / DirectX to exclude the window handle from screenshots and screen shares.
-   - Because Zoom, Google Meet, and Teams simply consume the OS pixel stream, the overlay is invisible to the interviewer during standard screen sharing.
+     - **macOS:** `[window setSharingType:NSWindowSharingNone]` instructs the macOS WindowServer to omit the window from legacy screen-sharing and recording contexts (though newer `ScreenCaptureKit` capture paths on macOS 15+ do not always honor this flag).
+     - **Windows:** `SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE)` (available on Windows 10 version 2004 and later) tells Windows Desktop Duplication / DirectX to exclude the window handle from screenshots and screen shares.
+   - Because Zoom, Google Meet, and Teams typically consume standard OS capture streams, the overlay is hidden from the interviewer in most standard screen-sharing setups.
 1. **Multimodal Input Pipeline:**
-   - **Global Hotkeys + Screenshot OCR:** Instant capture of the coding problem without switching window focus, fed to vision-capable LLMs (GPT-4o/5, Claude, Gemini) to output code along with time and space complexity.
+   - **Global Hotkeys + Screenshot Capture:** Instant capture of the coding problem without switching window focus, fed to vision-capable LLMs (GPT-4o/5, Claude, Gemini) to output code along with time and space complexity.
    - **Real-Time Audio STT:** Captures system or loopback audio (e.g., BlackHole on macOS, WASAPI loopback on Windows) and streams it to low-latency STT (Whisper, Deepgram) plus an LLM for spoken follow-ups.
 1. **Secondary-Device / Companion Mode:**
    - Tools like **LeetCode Wizard** and **Interview Solver** productized the dual-screen concept into a **companion web view**—solutions generated on the main machine (or via hotkeys) are streamed to a phone, tablet, or second laptop so nothing renders on the primary screen at all.
@@ -247,7 +249,7 @@ Comparing the modern landscape against early approaches:
 Because browser-sandboxed tabs (CoderPad, standard HackerRank) and video calls (Zoom, Meet) **cannot** directly see `NSWindowSharingNone` or `WDA_EXCLUDEFROMCAPTURE` windows, detection has shifted to four layers:
 
 1. **Lockdown Desktop Proctoring (Process & Window Scanning):**
-   - High-stakes assessments using **HackerRank Desktop App Mode**, **Proctorio**, or **Honorlock** run outside the browser sandbox with elevated OS permissions, scanning active process lists and blocking unauthorized overlay binaries or background apps.
+   - High-stakes assessments using **HackerRank Desktop App Mode**, **Respondus LockDown Browser**, **ProctorU Guardian Browser**, or **Examplify** run outside the standard browser sandbox with elevated OS permissions, scanning active process lists and blocking unauthorized overlay binaries or background apps.
 1. **In-Browser Telemetry & Playback (CoderPad, HackerRank, CodeSignal):**
    - **Keystroke timelines & playback:** CoderPad records every keystroke and paste event. Long silences followed by sudden, clean code blocks—or unnatural uniform typing cadence—are flagged on playback.
    - **Focus/clipboard & AI-similarity classifiers:** Platforms log tab switches, window focus loss, and clipboard events, and run AI-code similarity checks.
@@ -256,8 +258,8 @@ Because browser-sandboxed tabs (CoderPad, standard HackerRank) and video calls (
 1. **Live Interview Probing & Hiring Loop Shifts:**
    - **"Explain this line" / mid-stream pivots:** Interviewers ask candidates to modify a constraint, debug a deliberate edge case, or justify trade-offs on a specific line—areas where passive overlay readers stumble.
    - **Industry structural shift:**
-     - **Return to Onsites:** Companies like **Google** (confirmed by Sundar Pichai), **Cisco**, **McKinsey**, and **Deloitte** reintroduced mandatory in-person whiteboard or face-to-face rounds to verify fundamentals.
-     - **AI-Allowed / "Audit & Verification" Loops:** Companies like **Anthropic**, **Meta**, and AI-native startups increasingly redesign interviews to *allow* AI assistants while raising the bar to repo-level debugging, architectural judgment, and auditing AI-generated code for subtle bugs.
+     - **Return to Onsites:** Companies such as **Google** (confirmed by Sundar Pichai), **Cisco**, **McKinsey**, and **Deloitte** reintroduced mandatory in-person whiteboard or face-to-face rounds to verify fundamentals.
+     - **AI-Allowed / "Audit & Verification" Loops:** Companies such as **Meta** (which introduced a 60-minute AI-enabled coding round in CoderPad) and AI-native startups increasingly redesign interviews to *allow* built-in AI assistants while raising the bar to repo-level debugging, architectural judgment, and auditing AI-generated code for subtle bugs (whereas firms such as **Anthropic** continue to prohibit live AI assistance by default).
 
 ## Key Takeaways
 
@@ -275,7 +277,7 @@ Because browser-sandboxed tabs (CoderPad, standard HackerRank) and video calls (
 
 [^ic-stealth]: Uses GPU/OS-level display exclusion flags on macOS/Windows to omit the window from Zoom/Meet/Teams screen shares.
 
-[^cl-stealth]: Screen-share invisibility is gated behind the $149.99/mo "Pro + Undetectability" tier; standard Pro ($19.99/mo) does not include it.
+[^cl-stealth]: Screen-share invisibility is gated behind the $149.99/mo "Stealth" tier; standard Pro ($19.99/mo) does not include it.
 
 [^fr-stealth]: Stealth Mode desktop overlay is included on paid tiers.
 

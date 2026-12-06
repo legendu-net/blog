@@ -22,7 +22,7 @@ tags:
 
 ### Verdict: Is Apache Airflow Still the Best Choice?
 
-- **For enterprise/team batch data engineering:** Yes, **Airflow 3.x** (released April 2025, with 3.1–3.4 rolling out through 2026) remains the industry standard. Airflow 3 modernized its architecture with a decoupled **Task Execution API & Task SDK** (workers no longer connect directly to the metadata database), a new **React SPA UI**, **DAG versioning**, **Data Assets / Asset Watchers** for event-driven pipelines, and native **Human-in-the-Loop** tasks.
+- **For enterprise/team batch data engineering:** Yes, **Airflow 3.x** (starting with 3.0 in April 2025 and 3.1+ in September 2025) remains the industry standard. Airflow 3 modernized its architecture with a decoupled **Task Execution API & Task SDK** (workers no longer connect directly to the metadata database), a new **React SPA UI**, **DAG versioning**, **Data Assets / Asset Watchers** for event-driven pipelines, and native **Human-in-the-Loop** tasks (added in 3.1).
 - **For personal/solo automation (data collection, backups, homelab scripts):** No — Airflow is overkill. Its multi-container Docker Compose stack requires **4 GB RAM minimum (8 GB recommended)** across API server, scheduler, triggerer, worker, Postgres, and broker containers, and imposes heavy DAG boilerplate for jobs that fit in a 20-line Python script or a `systemd` timer.
 
 ### 2026 Workflow Orchestrator & Automation Comparison
@@ -49,7 +49,7 @@ widths: 12 7 15 12 13 13 12 6 5 5
   - Active
   - Lightweight scripts, internal UIs, webhooks, cron jobs
   - Python, TS, Go, Bash, SQL
-  - ~512 MB – 1 GB RAM (server + Postgres)
+  - ~1 – 2 GB RAM (trimmed: server + 1 worker + Postgres)
   - Developer free tier
   - Best all-in-one Docker UI for personal scripts & data collection
   - Rust
@@ -141,12 +141,14 @@ widths: 12 7 15 12 13 13 12 6 5 5
 1. **Recommended stacks:**
    - **Backups:** `restic` or `borgmatic` scheduled via a `systemd` timer to a local NAS, Backblaze B2, or S3.
    - **Minimalist / zero-ops data collection:** Standalone `uv` Python scripts (PEP 723 inline metadata) writing to DuckDB or SQLite, scheduled with `systemd` timers.
-   - **Self-hosted UI / dashboard:** **Windmill** via Docker Compose (~512 MB – 1 GB RAM) for cron scheduling, secrets, logs, retries, and auto-generated UIs across Python, Bash, and SQL.
-   - **Pure-Python cloud:** **Prefect** with Prefect Cloud's free tier (`@flow` / `@task` decorators) without running a server.
+   - **Self-hosted UI / dashboard:** **Windmill** via Docker Compose (~1–2 GB RAM for a trimmed server + 1 worker + Postgres setup) for cron scheduling, secrets, logs, retries, and auto-generated UIs across Python, Bash, and SQL.
+   - **Pure-Python cloud:** **Prefect** with Prefect Cloud's free tier (`@flow` / `@task` decorators) without self-hosting the Prefect server/DB (flows still execute via a local `flow.serve()` process or worker).
 
 ______________________________________________________________________
 
 ## Installation (MySQL, Legacy 2018 Notes)
+
+> **Note:** The commands below target Airflow 1.x; in Airflow 3.x, `airflow initdb`, `airflow webserver`, and `pip install apache-airflow[mysql]` are replaced by `airflow db migrate`, `airflow api-server`, and constraints-file installs.
 
 1. Install Apache AirFlow.
 

@@ -246,7 +246,7 @@ Comparing the modern landscape against early approaches:
 
 ## Detection & Industry Response
 
-Because browser-sandboxed tabs (CoderPad, standard HackerRank) and video calls (Zoom, Meet) **cannot** directly see `NSWindowSharingNone` or `WDA_EXCLUDEFROMCAPTURE` windows, detection has shifted to four layers:
+Because browser-sandboxed tabs (CoderPad, standard HackerRank) and video calls (Zoom, Meet) typically cannot directly see `NSWindowSharingNone` or `WDA_EXCLUDEFROMCAPTURE` windows, detection has shifted to four layers:
 
 1. **Lockdown Desktop Proctoring (Process & Window Scanning):**
    - High-stakes assessments using **HackerRank Desktop App Mode**, **Respondus LockDown Browser**, **ProctorU Guardian Browser**, or **Examplify** run outside the standard browser sandbox with elevated OS permissions, scanning active process lists and blocking unauthorized overlay binaries or background apps.

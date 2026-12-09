@@ -58,8 +58,6 @@ mkdir -p ~/.config/systemd/user
 cat << 'EOF' > ~/.config/systemd/user/rclone-gdrive.service
 [Unit]
 Description=Google Drive (rclone mount)
-After=network-online.target
-Wants=network-online.target
 
 [Service]
 Type=notify
@@ -118,7 +116,7 @@ pair a full-drive mount for cold/bulk storage with bidirectional sync for a smal
 This gives you instant local disk speed and offline access for active projects without downloading your entire cloud archive.
 To avoid data conflicts or Google Drive API throttling, follow these four rules:
 
-1. **Keep local paths completely separate:** Never run `rclone bisync` directly into the folder managed by `rclone mount` (e.g., `~/gdrive` or `~/mnt/gdrive`).
+1. **Keep local paths completely separate:** Never run `rclone bisync` directly into the folder managed by `rclone mount` (`~/gdrive`).
    Both processes maintain their own internal state (VFS cache vs. bisync listing files), and overlapping them causes file locks, duplicate conflict files, and infinite sync loops.
    - Mount path (cold/bulk storage): `~/gdrive` -> `gdrive:`
    - Bisync path (hot/active folder): `~/Projects/hot-folder` \<-> `gdrive:Projects/hot-folder`
@@ -139,7 +137,10 @@ rclone mount gdrive: ~/gdrive \
     --vfs-cache-mode full \
     --exclude "/Projects/hot-folder/**"
 
-# Bisync (run on a timer or cron job)
+# Bisync (first run only: establish the baseline)
+rclone bisync ~/Projects/hot-folder gdrive:Projects/hot-folder --resync
+
+# Bisync (subsequent runs on a timer or cron job)
 rclone bisync ~/Projects/hot-folder gdrive:Projects/hot-folder \
     --resilient \
     --recover \
@@ -166,7 +167,7 @@ add its path or folder pattern to `dirIgnore` in `~/.config/reposcan/config.toml
 
 ```toml
 version = 1
-roots = ["~/Code", "~"]
+roots = ["~"]
 dirIgnore = [
   "**/gdrive/**",
   "**/mnt/**",

@@ -51,6 +51,10 @@ and reports uncommitted changes, ahead/behind counts, stashes and stale reposito
 - **Rewritten `@` behavior**: if you amend or rewrite `@` after pushing,
   the remote bookmark still points to the earlier version.
   reposcan might then show `1 behind` along with uncommitted edits in `@`.
+- **Network & FUSE mounts**: `reposcan` traverses mounted network or FUSE filesystems
+  (such as `rclone mount`) under configured `roots` unless excluded via `dirIgnore`
+  in `~/.config/reposcan/config.toml`; see
+  [Use Google Drive on Linux with Rclone](#use-google-drive-on-linux-with-rclone).
 
 ## Rust Alternatives (Git Only)
 

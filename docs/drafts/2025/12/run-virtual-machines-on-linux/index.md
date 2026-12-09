@@ -65,7 +65,9 @@ sudo apt install spice-vdagent
 
 ## Shared Folder
 
-```
+See [](#use-shared-folders-in-virt-manager) for full instructions on configuring VirtIO-FS shared folders for Linux and Windows guests.
+
+```bash
 sudo mount -t virtiofs host_share /mnt/shared
 ```
 

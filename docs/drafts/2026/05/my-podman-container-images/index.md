@@ -78,14 +78,10 @@ header-rows: 1
 ---
 - - Container Image
   - Comment
-- - [quay.io/legendu/vscode-server](https://github.com/legendu-net/docker-vscode-server)
-  - Cloud IDE [code-server](https://github.com/coder/code-server) (based on VSCode)
 - - [quay.io/legendu/jupyterhub-ds](https://github.com/legendu-net/docker-jupyterhub-ds)
   - For data science, machine learning and AI.
 - - [quay.io/legendu/python-portable](https://github.com/legendu-net/docker-python-portable)
   - Build portable Python using [python-build-standalone](https://github.com/indygreg/python-build-standalone)
-- - [quay.io/legendu/jupyterhub-kotlin](https://github.com/legendu-net/docker-jupyterhub-kotlin)
-  - JupyterHub with Kotlin
 ```
 
 ## Usage

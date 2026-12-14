@@ -1,7 +1,7 @@
 ---
 title: Agent Orchestration
 created: '2026-08-08T22:19:59.650925-07:00'
-date: '2026-11-16T00:55:54-08:00'
+date: '2026-12-13T18:27:30-08:00'
 authors:
   - bendu
 label: agent-orchestration
@@ -25,7 +25,8 @@ A multi-agent application framework serves a different purpose.
 ## Coding Agent Managers
 
 The comparison below focuses on launching, monitoring, and steering existing agents.
-Capabilities were checked against the linked official documentation on November 3, 2026.
+Capabilities were checked against the linked official documentation on November 3, 2026
+(with Orca and Paseo re-checked on December 13, 2026).
 Development activity is marked Unknown where a recent commit date could not be verified.
 
 ```{list-table} Coding Agent Manager Comparison
@@ -41,7 +42,7 @@ widths: 15 10 22 18 18 17
   - Mobile and Remote Access
   - Best Fit
 * - [Orca](https://github.com/stablyai/orca)
-  - Unknown
+  - Active (December 2026)
   - Terminal agents; existing subscriptions
   - Isolated Git worktrees; compare results
   - Mobile companion; SSH workspaces
@@ -95,7 +96,7 @@ widths: 15 10 22 18 18 17
   - Linux/macOS/Windows terminal; SSH hosts
   - Terminal-based fleet control
 * - [Paseo](https://github.com/getpaseo/paseo)
-  - Unknown
+  - Active (December 2026)
   - Installed agent CLIs and credentials
   - Worktrees; cross-provider orchestration
   - Daemon; desktop/web/CLI; iOS/Android
@@ -144,9 +145,10 @@ recommendation**.
   without opening firewall ports; alternatively, connect over a LAN, Tailscale/VPN,
   or a self-hosted relay.
 - **Cost**: the daemon, clients (including the Android app), and relay software are
-  free and open source (AGPL-3.0), and the hosted relay is optional. You only pay for the underlying agent subscriptions or
-  LLM API keys. You do need to run the daemon yourself, and the machine running it
-  must stay awake (use an always-on Linux box or VPS if needed).
+  free and open source (Apache-2.0), and the hosted relay is optional. You only pay
+  for the underlying agent subscriptions or LLM API keys. You do need to run the
+  daemon yourself, and the machine running it must stay awake (use an always-on
+  Linux box or VPS if needed).
 - **Automatic model switching on quota exhaustion**: not supported natively,
   and I found no manager above that documents it.
   Handle it in the agent CLI or in an LLM router/proxy (e.g., LiteLLM fallbacks) instead.
@@ -181,13 +183,131 @@ use Paseo for session management, worktrees, and remote control from Android,
 and use Claude Code/Antigravity CLI skills inside it when AI judgment is needed
 to decompose and delegate tasks.
 
+### Paseo vs. Orca
+
+[Orca](https://github.com/stablyai/orca) is the most feature-rich alternative on this list,
+so it is worth comparing it against [Paseo](https://github.com/getpaseo/paseo) in detail
+(checked against both repositories and documentation on December 13, 2026).
+For my workflow—especially running the daemon inside Linux containers / Toolbx and
+connecting from a browser or Android phone without creating an account—Paseo remains the better fit.
+
+```{list-table} Paseo vs. Orca Comparison
+---
+header-rows: 1
+name: paseo-vs-orca-comparison
+widths: 24 38 38
+---
+* - Aspect
+  - [Paseo](https://github.com/getpaseo/paseo)
+  - [Orca](https://github.com/stablyai/orca)
+* - Development Status
+  - Active
+  - Active
+* - Architecture / Daemon
+  - Daemon-first (`paseo`); desktop, web, mobile, and CLI are thin clients
+  - Desktop-first (Electron); headless `orca serve` / `orcad` in beta[^daemon-orca]
+* - Hosted Public Web UI
+  - Y[^pubweb-paseo]
+  - N
+* - Self-Hosted Web UI
+  - Y[^selfweb-paseo]
+  - Y[^selfweb-orca]
+* - Official Container Image
+  - Y[^docker-paseo]
+  - N[^docker-orca]
+* - Podman / Toolbx Fit
+  - Native (pure Node daemon + web UI)
+  - Awkward when web UI is needed[^toolbx-orca]
+* - Mobile App
+  - Full app (iOS/Android); plugins & hands-free voice[^mob-paseo]
+  - Companion app (iOS/Android/APK); Quick Commands & account hot-swap[^mob-orca]
+* - Remote Relay & Account
+  - Optional self-hostable E2EE relay; no account required
+  - Orca Relay requires an Orca account[^relay-orca]
+* - Plugins
+  - Panels, screens, slash commands, providers; run on mobile too
+  - Themes, editors, TSX panels, worker commands; desktop-only
+* - Programmatic API
+  - CLI, skills, `@getpaseo/client` SDK, MCP server (`/mcp/*`)
+  - CLI and agent skills only
+* - Custom / ACP Providers
+  - Y[^acp-paseo]
+  - N[^acp-orca]
+* - Browser / Emulator / Computer-Use
+  - Built-in browser
+  - Built-in browser + Design Mode, iOS/Android emulators, desktop computer-use
+* - Telemetry
+  - None
+  - Opt-out PostHog telemetry[^tel-orca]
+* - Language
+  - TypeScript
+  - TypeScript
+* - License
+  - Apache-2.0
+  - MIT
+* - Popularity (Stars)
+  - ~28.0k ★
+  - ~180.0k ★
+```
+
+#### Why Paseo Still Fits My Workflow Better
+
+- **Daemon-first and container-friendly:** Paseo ships a pure Node daemon + static web UI
+  and an official container image, so running it inside Podman or Toolbx containers works out of the box
+  with all spawned agents inheriting the container's dev environment.
+  See also [](#using-paseo-paseo-cli-and-paseo-hub-safely).
+- **Both hosted and self-hosted web UI:** Paseo provides a public hosted web app (`app.paseo.sh`)
+  that pairs over its E2EE relay, as well as a daemon-served web UI (`features.webUi.enabled`).
+  Orca has no hosted web app—its browser client is only served directly by your own Orca host
+  over a reachable network path (LAN, Tailscale, SSH tunnel, or reverse proxy).
+- **Zero-account, self-hostable E2EE relay & zero telemetry:** Paseo's relay requires no account
+  and can be self-hosted (`paseo-relay`). Orca's relay requires signing the host into an Orca account,
+  and Orca sends opt-out PostHog telemetry by default.
+- **Full-app mobile client with plugin parity:** Paseo's iOS/Android app shares the same codebase
+  as desktop and web, so daemon plugins render on phones too, and it includes hands-free voice mode.
+- **Hackable automation surface:** Paseo exposes a published TypeScript SDK (`@getpaseo/client`),
+  an MCP server (`/mcp/*`), provider plugins, and custom ACP providers via `~/.paseo/config.json`.
+  Orca's programmatic surface is limited to its CLI and agent skills.
+
+#### Orca's Headless Daemon, Web UI, and Toolbx/Podman Caveats
+
+Orca *can* run as a headless background daemon on Linux and macOS (not yet as a Windows service)
+via `orca serve`—named `orca-ide serve` on Linux to avoid colliding with GNOME Orca's `/usr/bin/orca`—with
+built-in service management (`orca-ide serve service install --port 6768`, which creates a `systemd --user`
+unit or macOS `LaunchAgent`). However, several details make it rougher than Paseo for container-based Linux setups:
+
+- **Server tarball vs. full desktop package for web UI:** Orca's lightweight 60 MB
+  `orca-server-linux-{x64,arm64}.tar.gz` tarball omits the web client bundle (`web-index.html` and assets),
+  so it only serves desktop, mobile, and CLI clients. Serving the paired web UI
+  (`http://<host>:<port>/web-index.html#pairing=...`) requires the full desktop package
+  (`.rpm`, `.deb`, or AppImage) installed on disk so `orca-ide serve` can pass the bundled web root to `orcad`
+  (no GUI window needs to open, though `orca-ide serve` still invokes the Electron binary with
+  `ELECTRON_RUN_AS_NODE=1` during startup).
+- **Toolbx / Podman friction:** Installing the full desktop `.rpm` on the Linux host and running
+  `orca-ide serve` inside Toolbx hits path/library mismatches across `/run/host` (Electron's shared
+  library dependencies aren't present in a lean Toolbx image), lacks `systemd --user` inside the
+  container (so `serve service install` and per-terminal cgroup memory limits don't work natively),
+  and risks colliding with a host desktop instance on the shared `$HOME` profile unless isolated via
+  `ORCA_USER_DATA_PATH`. Installing the `.rpm` directly inside Toolbx works but pulls desktop
+  library bloat into the dev container.
+
+#### Where Orca Is Ahead
+
+Orca has a broader out-of-the-box desktop IDE feature set: iOS Simulator and Android emulator bridging,
+desktop computer-use, Design Mode, per-workspace Cloud VM recipes (Vercel Sandbox, Fly, Modal, SSH,
+local Docker), first-class SSH worktrees, Slack/GitHub/Linear bots with Markdown soul/memory files,
+and usage/rate-limit tracking with account hot-swapping. Its mobile companion also adds handy extras
+such as Quick Commands, swapping Claude/Codex accounts on the go, and viewing desktop browser tabs
+from your phone.
+
 ### Choosing a Manager
 
 **Orca** combines terminals, worktrees, agent monitoring, and diff review in one
 workspace. Its SSH workspaces run agents on another machine, and its mobile
 companion lets you monitor progress and send follow-ups. Its terminal-based approach
 accommodates agents beyond a fixed provider list. See the
-[official feature overview](https://github.com/stablyai/orca#features).
+[official feature overview](https://github.com/stablyai/orca#features) and
+[the Paseo vs. Orca comparison](#paseo-vs-orca-comparison) above.
 
 **Paradev**, formerly Superset, is the closest overall alternative in this shortlist.
 It supports independent worktrees, persistent terminals, agent status indicators,
@@ -319,3 +439,48 @@ management comparison above. They are retained as further research candidates.
 [^auth-happy]: [Happy's overview](https://happy.engineering/) documents Claude,
     Codex, and Grok subscription sign-in, plus Gemini through Google sign-in via
     Antigravity. Support depends on the provider and harness integration.
+
+[^daemon-orca]: Linux uses `orca-ide serve` (and `orca-ide serve service install`
+    for a `systemd --user` unit); macOS uses `orca serve` with a `LaunchAgent`.
+    Background service installation is not yet available on Windows.
+
+[^pubweb-paseo]: Hosted at [app.paseo.sh](https://app.paseo.sh) and connects to
+    your daemon over Paseo's end-to-end encrypted relay.
+
+[^selfweb-paseo]: Enabled via `features.webUi.enabled` or `PASEO_WEB_UI_ENABLED=true`,
+    serving the full web UI directly from the daemon.
+
+[^selfweb-orca]: Served at `http://<host>:<port>/web-index.html#pairing=...` only
+    when the full desktop package's web bundle is present; the server-only Linux
+    tarball returns `404` for HTTP requests and omits the paired web client.
+
+[^docker-paseo]: Official image published at `ghcr.io/getpaseo/paseo` with daemon
+    and web UI included.
+
+[^docker-orca]: No official container image for hosting Orca itself; Docker is
+    documented only as a Cloud VM recipe provider.
+
+[^toolbx-orca]: Running the 60 MB server tarball inside Toolbx works for mobile/desktop/CLI
+    clients, but serving the web UI requires the full desktop package's assets (and Electron
+    shared libs when launched via `orca-ide serve`). `systemd --user` service install and
+    per-terminal cgroup limits also do not work inside Toolbx.
+
+[^mob-paseo]: Native iOS and Android app sharing the same codebase and plugin
+    contributions as desktop and web.
+
+[^mob-orca]: Beta companion app; supports Chat UI, raw terminal with modifier
+    keys, Quick Commands, remote browser view, and account/rate-limit switching,
+    but desktop plugins do not run on mobile.
+
+[^relay-orca]: Direct LAN/Tailscale pairing works without an account, but Orca
+    Relay (`*.relay.onorca.dev`) requires signing the host in via `orca auth login`
+    or desktop Settings.
+
+[^acp-paseo]: Configurable via `~/.paseo/config.json` (`extends: "acp"` with custom
+    binaries, model labels, and tool policies).
+
+[^acp-orca]: Supports a large built-in list of agent CLIs and any CLI inside a
+    terminal, but custom agent providers are not user-configurable.
+
+[^tel-orca]: Pseudonymous PostHog telemetry; opt out via Settings, `DO_NOT_TRACK=1`,
+    or `ORCA_TELEMETRY_DISABLED=1`.

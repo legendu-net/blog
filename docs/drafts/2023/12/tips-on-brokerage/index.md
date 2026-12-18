@@ -1,7 +1,7 @@
 ---
 title: Tips on Brokerage
 created: '2023-12-25T16:53:44-08:00'
-date: '2026-11-15T09:27:33-08:00'
+date: '2026-12-18T14:52:04-08:00'
 authors:
   - bendu
 label: tips-on-brokerage
@@ -105,6 +105,13 @@ header-rows: 1
 \[1\]: Depends on which version of API you use.\
 \[2\]: Alpaca allows connecting to other paid high quality data sources,
 e.g., \<polygon.io>.
+
+## Transferring Stocks
+
+1. Always back up lot-level cost basis, acquisition dates, and release confirmations before transferring stocks, RSUs, GSUs, or ESPP shares between accounts or brokerages,
+   and verify every lot after the transfer settles.
+   Lost cost basis during a transfer can lead to severely overpaying capital gains taxes;
+   see [](#backup-cost-basis-before-transferring-stocks) in [](#taxes-on-investment-gains) for details.
 
 ## References
 

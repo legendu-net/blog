@@ -1,7 +1,7 @@
 ---
 title: Tips on eTrade
 created: '2019-05-18T17:09:47-07:00'
-date: '2026-11-15T09:24:02-08:00'
+date: '2026-12-18T14:52:04-08:00'
 authors:
   - bendu
 label: tips-on-etrade
@@ -34,6 +34,10 @@ tags:
 1. [Power eTrade](https://us.etrade.com/platforms/power-etrade)
    is the preferred trading platform for active traders.
    ![Power eTrade](https://github.com/legendu-net/blog/assets/824507/f0c0830a-6504-4df1-a5c6-37403e37b1f0)
+
+1. Always back up lot-level cost basis and release confirmations before transferring stocks, RSUs, GSUs, or ESPP shares out of eTrade (or between eTrade accounts),
+   as cost basis can be lost during transfers and cause you to overpay taxes upon selling.
+   See [](#backup-cost-basis-before-transferring-stocks) in [](#taxes-on-investment-gains) for details.
 
 ## Questions
 

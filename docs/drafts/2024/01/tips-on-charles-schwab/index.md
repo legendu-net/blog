@@ -1,7 +1,7 @@
 ---
 title: Tips on Charles Schwab
 created: '2024-01-20T15:57:28-08:00'
-date: '2026-11-15T09:27:45-08:00'
+date: '2026-12-18T14:52:04-08:00'
 authors:
   - bendu
 label: tips-on-charles-schwab
@@ -175,6 +175,10 @@ The sending firm may charge a fee but Schwab will reimburse the fee
 You can request a transfer by
 "Move Money" > "Transfer Account".
 You will need the account number and holding firm.
+
+Before initiating a transfer,
+always back up your lot-level cost basis records from the sending brokerage and verify them in Schwab after the transfer settles
+(see [](#backup-cost-basis-before-transferring-stocks) in [](#taxes-on-investment-gains)).
 
 ## Fractional Shares
 
